@@ -15,7 +15,7 @@ FULL_REFRESH_EVERY = 10
 
 
 class DisplayController:
-    def __init__(self, epd=None, api_url="http://127.0.0.1:5000"):
+    def __init__(self, epd=None, api_url="http://127.0.0.1:8765"):
         self.epd = epd
         self.api_url = api_url
         self.animator = SpriteAnimator()

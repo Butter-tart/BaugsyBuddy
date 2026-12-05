@@ -42,7 +42,7 @@ source .venv/bin/activate
 python app.py
 ```
 
-Open `http://<pi-ip>:5000` from your PC; find the Pi's address with
+Open `http://<pi-ip>:8765` from your PC; find the Pi's address with
 `hostname -I`. In a **second** Pi terminal, start the display:
 
 ```bash
@@ -67,7 +67,7 @@ Run automated tests with `python -m unittest test`.
 
 The web server is intended for a trusted local network only. It has no login;
 anyone with network access can control or reset the pet. Do not expose port
-5000 to the internet. State is saved in `pet_state.json` in the project folder.
+8765 to the internet. State is saved in `pet_state.json` in the project folder.
 
 **Note:** the other guides in this repository were generated for an earlier
 prototype and contain inaccurate instructions. Use this README instead.
