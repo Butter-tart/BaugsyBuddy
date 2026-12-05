@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelPet - Your Retro Pet Buddy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 PixelPet</h1>
+            <p class="tagline">Your retro gaming buddy on e-ink</p>
+        </header>
+
+        <main>
+            <!-- Pet Display Simulation -->
+            <section class="pet-display">
+                <div class="display-frame">
+                    <div id="pet-animation" class="pet-sprite"></div>
+                    <div id="pet-time" class="time-display"></div>
+                </div>
+            </section>
+
+            <!-- Pet Status -->
+            <section class="pet-status">
+                <div class="mood-indicator">
+                    <span id="mood-emoji">😊</span>
+                    <span id="mood-text">Content</span>
+                </div>
+                <div class="last-interaction">
+                    <small id="interaction-time">Last pet: just now</small>
+                </div>
+            </section>
+
+            <!-- Stats Visualization -->
+            <section class="stats">
+                <div class="stat-bar">
+                    <label>Hunger</label>
+                    <div class="bar-container">
+                        <div id="hunger-bar" class="bar" style="width: 50%"></div>
+                    </div>
+                    <span id="hunger-value">50</span>
+                </div>
+
+                <div class="stat-bar">
+                    <label>Energy</label>
+                    <div class="bar-container">
+                        <div id="energy-bar" class="bar" style="width: 75%"></div>
+                    </div>
+                    <span id="energy-value">75</span>
+                </div>
+
+                <div class="stat-bar">
+                    <label>Happiness</label>
+                    <div class="bar-container">
+                        <div id="happiness-bar" class="bar" style="width: 85%"></div>
+                    </div>
+                    <span id="happiness-value">85</span>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <section class="actions">
+                <button id="feed-btn" class="action-btn feed">
+                    🍖 Feed
+                </button>
+                <button id="pet-btn" class="action-btn pet">
+                    🤚 Pet
+                </button>
+                <button id="play-btn" class="action-btn play">
+                    🎮 Play
+                </button>
+                <button id="sleep-btn" class="action-btn sleep">
+                    😴 Sleep
+                </button>
+            </section>
+
+            <!-- Feedback Message -->
+            <section class="feedback">
+                <div id="feedback-message" class="message"></div>
+            </section>
+
+            <!-- Pet Stats -->
+            <section class="pet-stats">
+                <h3>Pet Stats</h3>
+                <ul>
+                    <li>Total Pets: <span id="stat-total-pets">0</span></li>
+                    <li>Total Playtime: <span id="stat-playtime">0s</span></li>
+                    <li>Created: <span id="stat-created">-</span></li>
+                </ul>
+            </section>
+
+            <!-- Debug Section -->
+            <section class="debug">
+                <h3>Debug</h3>
+                <button id="reset-btn" class="debug-btn">Reset Pet</button>
+                <button id="refresh-btn" class="debug-btn">Refresh State</button>
+                <div id="debug-info" class="debug-info"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Made with 💖 for coworking and cooding sessions</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
