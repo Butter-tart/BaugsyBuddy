@@ -2,7 +2,7 @@
  * PixelPet Web App - Interactive Pet Care Interface
  */
 
-const API_URL = 'http://localhost:5000';
+const API_URL = '';
 const UPDATE_INTERVAL = 1000; // 1 second
 const MOOD_EMOJIS = {
     'happy': '😄',
@@ -115,7 +115,7 @@ function updateStatsDisplay() {
 
     // Update pet stats
     document.getElementById('stat-total-pets').textContent = stats.total_pets || 0;
-    document.getElementById('stat-playtime').textContent = formatSeconds(stats.total_playtime || 0);
+    document.getElementById('stat-playtime').textContent = stats.total_playtime || 0;
 
     if (stats.created_at) {
         const created = new Date(stats.created_at * 1000);
@@ -154,7 +154,7 @@ function updateInteractionTime() {
         timeText = hours === 1 ? '1 hour ago' : `${hours} hours ago`;
     }
 
-    document.getElementById('interaction-time').textContent = `Last pet: ${timeText}`;
+    document.getElementById('interaction-time').textContent = `Last care: ${timeText}`;
 }
 
 /**

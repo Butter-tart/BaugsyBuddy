@@ -1,120 +1,84 @@
-"""
-Flask backend API for PixelPet.
-Provides endpoints for pet interaction and state management.
-"""
-from flask import Flask, jsonify, request
-from flask_cors import CORS
-import time
+"""Flask dashboard and pet API."""
 import json
 import os
+import tempfile
+import threading
+import time
+from pathlib import Path
+
+from flask import Flask, abort, jsonify, send_from_directory
+
 from pet_state import PetMoodEngine
 
-app = Flask(__name__)
-CORS(app)
+ROOT = Path(__file__).resolve().parent
+STATE_FILE = Path(os.environ.get("PIXELPET_STATE_FILE", ROOT / "pet_state.json"))
+app = Flask(__name__, static_folder=None)
+lock = threading.RLock()
 
-# Initialize pet
-pet = PetMoodEngine()
-STATE_FILE = "pet_state.json"
-
-# Load pet state from disk if available
-def load_pet_state():
-    global pet
-    if os.path.exists(STATE_FILE):
-        try:
-            with open(STATE_FILE, 'r') as f:
-                data = json.load(f)
-                # Reconstruct pet state from saved data
-                pet.stats.__dict__.update(data.get('stats', {}))
-                pet.current_mood_value = data.get('mood', 'happy')
-        except Exception as e:
-            print(f"Could not load state: {e}")
-
-def save_pet_state():
-    """Persist pet state to disk"""
-    try:
-        with open(STATE_FILE, 'w') as f:
-            state = pet.get_state()
-            json.dump(state, f, indent=2)
-    except Exception as e:
-        print(f"Could not save state: {e}")
-
-load_pet_state()
-
-
-@app.route('/api/pet', methods=['GET'])
-def get_pet_state():
-    """Get current pet state"""
-    state = pet.get_state()
-    state['animation'] = pet.get_animation_state()
-    return jsonify(state)
-
-
-@app.route('/api/pet/feed', methods=['POST'])
-def feed_pet():
-    """Feed the pet"""
-    message = pet.feed()
-    save_pet_state()
-    return jsonify({
-        "message": message,
-        "state": pet.get_state(),
-        "animation": "eating"
-    })
-
-
-@app.route('/api/pet/pet', methods=['POST'])
-def pet_pet():
-    """Pet the pet"""
-    message = pet.pet()
-    save_pet_state()
-    return jsonify({
-        "message": message,
-        "state": pet.get_state(),
-        "animation": "happy"
-    })
-
-
-@app.route('/api/pet/play', methods=['POST'])
-def play_with_pet():
-    """Play with the pet"""
-    message = pet.play()
-    save_pet_state()
-    return jsonify({
-        "message": message,
-        "state": pet.get_state(),
-        "animation": "bouncing"
-    })
-
-
-@app.route('/api/pet/sleep', methods=['POST'])
-def sleep_pet():
-    """Make the pet sleep"""
-    message = pet.sleep()
-    save_pet_state()
-    return jsonify({
-        "message": message,
-        "state": pet.get_state(),
-        "animation": "sleeping"
-    })
-
-
-@app.route('/api/pet/reset', methods=['POST'])
-def reset_pet():
-    """Reset pet to initial state (dev endpoint)"""
-    global pet
+if STATE_FILE.exists():
+    with STATE_FILE.open(encoding="utf-8") as file:
+        pet = PetMoodEngine(json.load(file))
+else:
     pet = PetMoodEngine()
-    save_pet_state()
-    return jsonify({
-        "message": "Pet reset!",
-        "state": pet.get_state()
-    })
 
 
-@app.route('/api/health', methods=['GET'])
+def save_pet_state(state):
+    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    name = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=STATE_FILE.parent, delete=False
+        ) as file:
+            name = file.name
+            json.dump(state, file, indent=2)
+        os.replace(name, STATE_FILE)
+    finally:
+        if name and os.path.exists(name):
+            os.unlink(name)
+
+
+if not STATE_FILE.exists():
+    save_pet_state(pet.get_state())
+
+
+@app.get("/")
+def dashboard():
+    return send_from_directory(ROOT, "index.html")
+
+
+@app.get("/<filename>")
+def dashboard_asset(filename):
+    if filename not in ("app.js", "style.css"):
+        abort(404)
+    return send_from_directory(ROOT, filename)
+
+
+@app.get("/api/pet")
+def get_pet_state():
+    with lock:
+        return jsonify(pet.get_state())
+
+
+@app.post("/api/pet/<action>")
+def pet_action(action):
+    global pet
+    if action not in ("feed", "pet", "play", "sleep", "reset"):
+        abort(404)
+    with lock:
+        if action == "reset":
+            pet = PetMoodEngine()
+            message = "Pet reset!"
+        else:
+            message = getattr(pet, action)()
+        state = pet.get_state()
+        save_pet_state(state)
+        return jsonify({"message": message, "state": state, "animation": state["animation"]})
+
+
+@app.get("/api/health")
 def health_check():
-    """Health check endpoint"""
     return jsonify({"status": "ok", "timestamp": time.time()})
 
 
-if __name__ == '__main__':
-    # Run on 0.0.0.0 to be accessible from other machines
-    app.run(host='0.0.0.0', port=5000, debug=True)
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=False)
