@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from pet_state import Mood, PetMoodEngine
 from display_controller import DisplayController, FULL_REFRESH_EVERY
+from sprite_animator import SpriteAnimator
 
 
 class PetTests(unittest.TestCase):
@@ -122,6 +123,17 @@ class DisplayTests(unittest.TestCase):
         state["mood"] = "grumpy"
         grumpy = controller.render_frame(state)
         self.assertNotEqual(happy.tobytes(), grumpy.tobytes())
+
+    def test_ascii_frames_show_expressions_and_motion(self):
+        animator = SpriteAnimator()
+        animator.set_animation("annoyed")
+        lines, _ = animator.frame(animator.started_at)
+        self.assertIn(">.<", lines[1])
+        first = lines[-1]
+        lines, _ = animator.frame(animator.started_at + animator.frame_duration)
+        self.assertNotEqual(lines[-1], first)
+        animator.set_animation("sleeping")
+        self.assertIn("-.-", animator.frame(animator.started_at)[0][1])
 
 
 if __name__ == "__main__":

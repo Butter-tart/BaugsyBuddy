@@ -4,6 +4,8 @@ A little pixel coworker for a Raspberry Pi 3B+ and Waveshare 2.13-inch V4
 black-and-white e-paper display. Feed, pet, play, or rest from a browser.
 Your buddy never dies; it gets grumpy after a long time without care.
 Fullness and happiness decrease over time; energy recovers over time.
+The screen shows an ASCII-style cat with mood and care reactions; its small
+movements and effects change at the display's refresh pace.
 
 ## Set up on Raspberry Pi OS
 

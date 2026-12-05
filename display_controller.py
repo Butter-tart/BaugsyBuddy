@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 
 from sprite_animator import SpriteAnimator
 
-LOG = logging.getLogger("pixelpet.display")
+LOG = logging.getLogger("baugsybuddy.display")
 REFRESH_SECONDS = 10
 FULL_REFRESH_EVERY = 10
 
@@ -31,7 +31,7 @@ class DisplayController:
         draw = ImageDraw.Draw(image)
         self.animator.set_animation(state["animation"])
         self.animator.draw(draw)
-        draw.text((6, 5), f"MOOD: {state['mood'].upper()}", fill=0)
+        draw.text((6, 5), f"BAUGSYBUDDY  {state['mood'].upper()}", fill=0)
         draw.text((215, 5), datetime.now().strftime("%H:%M"), fill=0)
         for index, (label, key) in enumerate((("F", "hunger"), ("E", "energy"), ("H", "happiness"))):
             x = 8 + index * 80

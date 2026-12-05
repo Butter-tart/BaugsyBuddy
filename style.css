@@ -1,4 +1,4 @@
-/* PixelPet - Retro Aesthetic Web Dashboard */
+/* BaugsyBuddy - Retro Aesthetic Web Dashboard */
 
 :root {
     --primary: #FF6B9D;
@@ -84,8 +84,18 @@ main {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-size: 3em;
-    animation: float 2s ease-in-out infinite;
+    color: #222;
+    font: bold clamp(12px, 3.5vw, 25px)/1.15 'Courier New', monospace;
+    white-space: pre;
+    animation: float 10s steps(2, end) infinite;
+}
+
+.display-label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: #333;
+    font: bold 0.6em 'Courier New', monospace;
 }
 
 .time-display {

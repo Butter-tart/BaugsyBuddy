@@ -1,5 +1,5 @@
 /**
- * PixelPet Web App - Interactive Pet Care Interface
+ * BaugsyBuddy web dashboard
  */
 
 const API_URL = '';
@@ -12,14 +12,13 @@ const MOOD_EMOJIS = {
     'sad': '😢'
 };
 
-const ANIMATION_SPRITES = {
-    'idle': '🐱',
-    'bouncing': '🐾',
-    'eating': '😋',
-    'sleeping': '😴',
-    'annoyed': '😾',
-    'sad': '😿',
-    'happy': '😻'
+const ANIMATION_FACES = {
+    idle: 'o.o',
+    bouncing: '^.^',
+    eating: 'o.o',
+    sleeping: '-.-',
+    annoyed: '>.<',
+    happy: '^w^'
 };
 
 let petState = null;
@@ -28,7 +27,7 @@ let debugMode = false;
 
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('PixelPet initialized');
+    console.log('BaugsyBuddy initialized');
     
     // Set up event listeners
     document.getElementById('feed-btn').addEventListener('click', feedPet);
@@ -130,8 +129,9 @@ function updateAnimationDisplay() {
     if (!petState) return;
 
     const animation = petState.animation || 'idle';
-    const sprite = ANIMATION_SPRITES[animation] || '🐱';
-    document.getElementById('pet-animation').textContent = sprite;
+    const face = ANIMATION_FACES[animation] || ANIMATION_FACES.idle;
+    document.getElementById('pet-animation').textContent =
+        `  /\\_/\\  \n ( ${face} ) \n  > ^ <  \n /|___|\\~`;
 }
 
 /**
